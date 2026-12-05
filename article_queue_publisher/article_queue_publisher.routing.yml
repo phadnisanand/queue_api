@@ -1,0 +1,7 @@
+article_queue_publisher.settings:
+  path: '/admin/config/content/article-queue-publisher'
+  defaults:
+    _form: '\Drupal\article_queue_publisher\Form\PublishArticleForm'
+    _title: 'Article Queue Publisher'
+  requirements:
+    _permission: 'administer site configuration'

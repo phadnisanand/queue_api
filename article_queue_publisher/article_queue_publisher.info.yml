@@ -1,0 +1,7 @@
+name: 'Article Queue Publisher'
+type: module
+description: 'Publishes articles using Queue API and Ultimate Cron.'
+core_version_requirement: ^11
+package: Custom
+dependencies:
+  - ultimate_cron:ultimate_cron

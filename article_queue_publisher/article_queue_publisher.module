@@ -1,0 +1,40 @@
+<?php
+
+use Drupal\Core\Queue\QueueFactory;
+
+/**
+ * Process queue manually.
+ */
+function article_queue_publisher_process_queue() {  die('coming');
+  $queue = \Drupal::queue('publish_article_queue');
+
+  $worker = \Drupal::service('plugin.manager.queue_worker')
+    ->createInstance('publish_article_queue');
+
+  while ($item = $queue->claimItem()) {
+    try {
+      $worker->processItem($item->data);
+      $queue->deleteItem($item);
+    }
+    catch (\Exception $e) {
+      $queue->releaseItem($item);
+    }
+  }
+}
+
+/**
+ * The callback for the cron job.
+ */
+function custom_utility_cron() {
+  $queue = \Drupal::queue('publish_article_queue');
+
+  $nids = \Drupal::entityQuery('node')
+    ->condition('type', 'article')
+    ->condition('status', 0)
+    ->accessCheck(FALSE)
+    ->execute();
+
+  foreach ($nids as $nid) {
+    $queue->createItem(['nid' => $nid]);
+  }
+}

@@ -1,0 +1,4 @@
+article_queue_publisher.process_queue:
+  title: 'Process Article Publish Queue'
+  module: article_queue_publisher
+  callback: article_queue_publisher_process_queue

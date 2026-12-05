@@ -1,0 +1,5 @@
+article_queue_publisher.settings:
+  title: 'Article Queue Publisher'
+  description: 'Add articles to the publish queue.'
+  route_name: article_queue_publisher.settings
+  parent: system.admin_config_content
